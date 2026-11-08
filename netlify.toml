@@ -1,0 +1,9 @@
+# Netlify build settings for the Peacock Royale invitation.
+# Nitro detects Netlify automatically during the build and outputs a Netlify site + function.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NITRO_PRESET = "netlify"

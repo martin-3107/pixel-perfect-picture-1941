@@ -37,3 +37,4 @@ use the editor.
 - Music uses the official YouTube IFrame API in a hidden 1px player (`src/hooks/use-youtube-audio.ts`); never download/host the song. Why: copyright; autoplay is best-effort and the tap-to-open gate is the user gesture that starts sound.
 - The couple photo must be the family's uploaded image, set in `src/components/invite/couple-photo.ts`; never generate couple images. Why: explicit family requirement.
 - No backend: RSVP is a WhatsApp deep link. Why: no login or database wanted.
+- All images live in `src/assets` as regular files (no `.asset.json` CDN pointers). Why: the site is also self-hosted on Netlify (`netlify.toml`, Nitro `netlify` preset), where Lovable CDN URLs don't resolve.

@@ -36,7 +36,7 @@ const en = {
   scheduleEyebrow: "Wedding celebrations & rituals",
   scheduleTitle: "Celebration Schedule",
   scheduleNote:
-    "Celebrations span 27–29 January 2027. Individual event dates will be confirmed.",
+    "Wedding celebrations · 27, 28 & 29 January 2027",
   venueEyebrow: "Where hearts unite",
   venueTitle: "Venue",
   venueName: "Shri Dashrathbhai Maganbhai Prajapati Highway Farm house",
@@ -131,7 +131,7 @@ const gu: Dict = {
   photoSoon: "અમારી તસવીરો અહીં ટૂંક સમયમાં",
   scheduleEyebrow: "લગ્નોત્સવ અને વિધિઓ",
   scheduleTitle: "શુભ પ્રસંગોની રૂપરેખા",
-  scheduleNote: "લગ્નોત્સવ ૨૭–૨૯ જાન્યુઆરી ૨૦૨૭ દરમિયાન છે. દરેક પ્રસંગની તારીખ ટૂંક સમયમાં જણાવવામાં આવશે.",
+  scheduleNote: "લગ્નોત્સવ · ૨૭, ૨૮ અને ૨૯ જાન્યુઆરી ૨૦૨૭",
   venueEyebrow: "જ્યાં હૃદય મળે",
   venueTitle: "સ્થળ",
   venueName: "શ્રી દશરથભાઈ મગનભાઈ પ્રજાપતિ હાઇવે ફાર્મ હાઉસ",
