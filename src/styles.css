@@ -1,9 +1,6 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
  */
 @import "tailwindcss" source(none);
 @source "../src";
@@ -11,23 +8,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
+/* Peacock Royale design system — ivory, peacock teal, champagne gold, maroon. */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -70,77 +51,108 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Wedding palette */
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-peacock: var(--peacock);
+  --color-peacock-pale: var(--peacock-pale);
+  --color-peacock-deep: var(--peacock-deep);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-maroon: var(--maroon);
+  --color-ink: var(--ink);
+
+  --font-script: var(--ff-script);
+  --font-display: var(--ff-display);
+  --font-body: var(--ff-body);
+  --font-sans: var(--ff-body);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.75rem;
+
+  --ivory: oklch(0.982 0.012 88);
+  --cream: oklch(0.955 0.028 84);
+  --peacock: oklch(0.56 0.085 215);
+  --peacock-pale: oklch(0.88 0.04 205);
+  --peacock-deep: oklch(0.36 0.07 225);
+  --teal: oklch(0.6 0.08 190);
+  --gold: oklch(0.76 0.095 78);
+  --gold-soft: oklch(0.88 0.055 85);
+  --gold-deep: oklch(0.58 0.1 68);
+  --maroon: oklch(0.38 0.12 18);
+  --ink: oklch(0.27 0.045 230);
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: oklch(0.99 0.008 88);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.99 0.008 88);
+  --popover-foreground: var(--ink);
+  --primary: var(--peacock-deep);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--cream);
+  --secondary-foreground: var(--ink);
+  --muted: var(--cream);
+  --muted-foreground: oklch(0.47 0.04 225);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.84 0.05 82);
+  --input: oklch(0.84 0.05 82);
+  --ring: var(--gold);
+  --chart-1: var(--peacock);
+  --chart-2: var(--gold);
+  --chart-3: var(--teal);
+  --chart-4: var(--maroon);
+  --chart-5: var(--peacock-pale);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--peacock-deep);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--cream);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--gold);
+
+  --gradient-gold: linear-gradient(
+    120deg,
+    var(--gold-deep) 0%,
+    var(--gold) 30%,
+    var(--gold-soft) 50%,
+    var(--gold) 70%,
+    var(--gold-deep) 100%
+  );
+  --gradient-peacock: linear-gradient(135deg, var(--peacock-deep), var(--peacock) 60%, var(--teal));
+  --gradient-ivory: radial-gradient(
+    ellipse at top,
+    oklch(0.995 0.008 88) 0%,
+    var(--ivory) 45%,
+    var(--cream) 100%
+  );
+  --gradient-gate: radial-gradient(
+    ellipse at center,
+    oklch(0.42 0.07 215) 0%,
+    var(--peacock-deep) 55%,
+    oklch(0.24 0.05 228) 100%
+  );
+  --shadow-soft: 0 18px 40px -22px color-mix(in oklab, var(--peacock-deep) 45%, transparent);
+  --shadow-gold: 0 10px 30px -12px color-mix(in oklab, var(--gold-deep) 55%, transparent);
+
+  --ff-script: "Great Vibes", cursive;
+  --ff-display: "Cormorant Garamond", Georgia, serif;
+  --ff-body: "Mulish", system-ui, sans-serif;
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+/* Gujarati typography swaps in when the guest switches language */
+[data-lang="gu"] {
+  --ff-script: "Rasa", "Noto Serif Gujarati", serif;
+  --ff-display: "Rasa", "Noto Serif Gujarati", serif;
+  --ff-body: "Hind Vadodara", "Noto Sans Gujarati", sans-serif;
 }
 
 @layer base {
@@ -148,8 +160,204 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--ff-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+}
+
+/* ---------- Utilities ---------- */
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-ivory-glow {
+  background: var(--gradient-ivory);
+}
+
+@utility bg-gate {
+  background: var(--gradient-gate);
+}
+
+@utility bg-gate-veil {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--peacock-deep) 78%, transparent) 0%,
+    color-mix(in oklab, var(--peacock-deep) 55%, transparent) 45%,
+    color-mix(in oklab, var(--ink) 35%, transparent) 100%
+  );
+}
+
+@utility bg-peacock-gradient {
+  background: var(--gradient-peacock);
+}
+
+@utility bg-gold-gradient {
+  background: var(--gradient-gold);
+  background-size: 200% auto;
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+/* Champagne-gold double frame */
+@utility gold-frame {
+  position: relative;
+  border: 1px solid color-mix(in oklab, var(--gold) 80%, transparent);
+  outline: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  outline-offset: 5px;
+}
+
+/* Subtle paisley-dot texture for section backgrounds */
+@utility bg-motif {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--gold) 28%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@utility script-name {
+  font-family: var(--ff-script);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+}
+
+@utility eyebrow {
+  font-family: var(--ff-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(var(--spin, 360deg)); opacity: 0.9; }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-8px) rotate(calc(var(--r, 0deg) + 3deg)); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes door-left {
+  to { transform: perspective(1400px) rotateY(-105deg); }
+}
+
+@keyframes door-right {
+  to { transform: perspective(1400px) rotateY(105deg); }
+}
+
+@keyframes tick {
+  0% { transform: translateY(-30%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@utility animate-shimmer {
+  animation: shimmer 6s linear infinite;
+}
+
+@utility animate-petal {
+  animation: petal-fall var(--dur, 6s) linear var(--delay, 0s) forwards;
+}
+
+@utility animate-petal-loop {
+  animation: petal-fall var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+
+@utility animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+@utility animate-glow {
+  animation: glow-pulse 3.5s ease-in-out infinite;
+}
+
+@utility animate-door-left {
+  transform-origin: left center;
+  animation: door-left 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@utility animate-door-right {
+  transform-origin: right center;
+  animation: door-right 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@utility animate-tick {
+  animation: tick 0.45s ease-out;
+}
+
+@utility animate-eq {
+  animation: eq 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Gujarati script: wide letter-spacing breaks conjunct letters */
+[data-lang="gu"] .eyebrow,
+[data-lang="gu"] [class*="tracking-"] {
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+[data-lang="gu"] .eyebrow {
+  font-size: 0.85rem;
+}
+[data-lang="gu"] .script-name {
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }

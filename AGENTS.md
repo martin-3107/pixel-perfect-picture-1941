@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Single-page invitation at `/`; sections live in `src/components/invite/*`. Why: one shareable link for guests.
+- All wedding facts, links and pure helpers live in `src/lib/wedding.ts` (tested in `wedding.test.ts`). Why: one source for copy, links and tests.
+- All visitor text goes through `src/lib/i18n.tsx` (English + Gujarati dictionaries); Gujarati fonts swap via `[data-lang="gu"]` CSS vars. Why: every string must be translatable.
+- Music uses the official YouTube IFrame API in a hidden 1px player (`src/hooks/use-youtube-audio.ts`); never download/host the song. Why: copyright; autoplay is best-effort and the tap-to-open gate is the user gesture that starts sound.
+- The couple photo must be the family's uploaded image, set in `src/components/invite/couple-photo.ts`; never generate couple images. Why: explicit family requirement.
+- No backend: RSVP is a WhatsApp deep link. Why: no login or database wanted.
