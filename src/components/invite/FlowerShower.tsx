@@ -37,13 +37,18 @@ function makeBurst(count: number): Flower[] {
   });
 }
 
-export function FlowerShower() {
+export function FlowerShower({ autoTrigger = false }: { autoTrigger?: boolean }) {
   const { t } = useLang();
   const [flowers, setFlowers] = useState<Flower[]>([]);
   const [pop, setPop] = useState(0);
   const timers = useRef<number[]>([]);
+  const autoTimer = useRef<number | null>(null);
+  const hasAutoShowered = useRef(false);
 
-  useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
+  useEffect(() => () => {
+    timers.current.forEach((id) => window.clearTimeout(id));
+    if (autoTimer.current !== null) window.clearTimeout(autoTimer.current);
+  }, []);
 
   const shower = useCallback(() => {
     const small = window.matchMedia("(max-width: 640px)").matches;
@@ -55,6 +60,16 @@ export function FlowerShower() {
       window.setTimeout(() => setFlowers((f) => f.filter((x) => !ids.has(x.id))), 7800),
     );
   }, []);
+
+  // A single celebratory shower follows the invitation reveal; manual flower taps remain available.
+  useEffect(() => {
+    if (!autoTrigger || hasAutoShowered.current) return;
+    hasAutoShowered.current = true;
+    autoTimer.current = window.setTimeout(shower, 1900);
+    return () => {
+      if (autoTimer.current !== null) window.clearTimeout(autoTimer.current);
+    };
+  }, [autoTrigger, shower]);
 
   return (
     <>
