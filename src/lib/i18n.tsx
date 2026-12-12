@@ -65,9 +65,9 @@ const en = {
   flowersLabel: "Shower flowers",
   shareText: "You are invited to the wedding of Dr Pinal & Smit — 29 January 2027",
   rituals: [
-    { name: "Jvaara Vaavvanu Muhurat", meaning: "Sowing of Barley / Jvaara", time: "22/01/2027 · Friday morning 8:00" },
+    { name: "Javara Muhurat", meaning: "Sowing of Barley / Jvaara", time: "22/01/2027 · Friday morning 8:00" },
     { name: "Ganesh Sthaapna", meaning: "Installation of Lord Ganesha", time: "27/01/2027 · Morning 6:30 onwards" },
-    { name: "Lagn Lakhvanu Muhurat", meaning: "Writing of the Wedding Invitation / Mandap Muhurat", time: "27/01/2027 · Morning 6:00 to 9:00" },
+    { name: "Mandap Muhurat", meaning: "Writing of the Wedding Invitation / Mandap Muhurat", time: "27/01/2027 · Morning 6:00 to 9:00" },
     { name: "Maanek Stambh / Ukardi", meaning: "Maanek Stambh / Ukardi ceremony", time: "28/01/2027 · Evening 4:30 to 6:00" },
     { name: "Hasth Melaap", meaning: "Wedding Ceremony / Joining of Hands", time: "29/01/2027 · 12:55 PM to 1:25 PM" },
     { name: "Kanya Vidaay", meaning: "Farewell of the Bride", time: "29/01/2027 · Evening 4:30 PM to 6:00 PM" },
@@ -132,9 +132,9 @@ const gu: Dict = {
   flowersLabel: "પુષ્પવર્ષા કરો",
   shareText: "ડૉ. પિનલ અને સ્મિતના શુભ લગ્નનું આમંત્રણ — ૨૯ જાન્યુઆરી ૨૦૨૭",
   rituals: [
-    { name: "જવારા વાવવાનું મુહૂર્ત", meaning: "જવારા (જવ) વાવવાની વિધિ", time: "૨૨/૦૧/૨૦૨૭ · શુક્રવારે સવારે ૮:૦૦ વાગ્યે" },
+    { name: "જવારા મુહૂર્ત", meaning: "જવારા (જવ) વાવવાની વિધિ", time: "૨૨/૦૧/૨૦૨૭ · શુક્રવારે સવારે ૮:૦૦ વાગ્યે" },
     { name: "ગણેશ સ્થાપના", meaning: "શ્રી ગણેશજીની સ્થાપના", time: "૨૭/૦૧/૨૦૨૭ · સવારે ૬:૩૦ વાગ્યાથી" },
-    { name: "લગ્ન લખવાનું મુહૂર્ત", meaning: "લગ્નપત્રિકા લેખન / મંડપ મુહૂર્ત", time: "૨૭/૦૧/૨૦૨૭ · સવારે ૬:૦૦ થી ૯:૦૦" },
+    { name: "મંડપ મુહૂર્ત", meaning: "લગ્નપત્રિકા લેખન / મંડપ મુહૂર્ત", time: "૨૭/૦૧/૨૦૨૭ · સવારે ૬:૦૦ થી ૯:૦૦" },
     { name: "માણેક સ્તંભ / ઉકરડી", meaning: "માણેક સ્તંભ / ઉકરડીની વિધિ", time: "૨૮/૦૧/૨૦૨૭ · સાંજે ૪:૩૦ થી ૬:૦૦" },
     { name: "હસ્ત મેળાપ", meaning: "લગ્નવિધિ / હસ્તમેળાપ", time: "૨૯/૦૧/૨૦૨૭ · બપોરે ૧૨:૫૫ થી ૧:૨૫" },
     { name: "કન્યા વિદાય", meaning: "કન્યાની વિદાય", time: "૨૯/૦૧/૨૦૨૭ · સાંજે ૪:૩૦ થી ૬:૦૦" },
