@@ -6,7 +6,7 @@ import { OmIcon, RITUAL_ICONS } from "./RitualIcons";
 
 export function Schedule() {
   const { t, lang, num } = useLang();
-  const other = DICTS[lang === "en" ? "gu" : "en"];
+
 
   return (
     <section className="bg-motif relative px-5 py-20 sm:py-28">
@@ -44,10 +44,9 @@ export function Schedule() {
                       {num(String(i + 1).padStart(2, "0"))}
                     </p>
                     <h3 className="font-display text-xl font-semibold leading-snug text-peacock-deep sm:text-2xl">
-                      {r.name}
+                      {DICTS.en.rituals[i]?.meaning}
                     </h3>
-                    <p className="font-display text-base italic text-maroon/90">{other.rituals[i]?.name}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{r.meaning}</p>
+                    <p className="font-display text-base italic text-maroon/90">{DICTS.gu.rituals[i]?.name}</p>
                     <p
                       className={`mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-xs font-semibold text-ink ${
                         right ? "" : "sm:flex-row-reverse"
