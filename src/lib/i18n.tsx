@@ -86,6 +86,11 @@ const en = {
       time: "28/01/2027 · Evening 4:30 to 6:00",
     },
     {
+      name: "Swaruchi Bhojan",
+      meaning: "Wedding celebration meal",
+      time: "29/01/2027 · Morning 10:00 onwards",
+    },
+    {
       name: "Hasth Melaap",
       meaning: "Wedding Ceremony / Joining of Hands",
       time: "29/01/2027 · 12:55 pm to 1:25 pm",
@@ -94,11 +99,6 @@ const en = {
       name: "Kanya Vidaay",
       meaning: "Farewell of the Bride",
       time: "29/01/2027 · Evening 4:30 pm to 6:00 pm",
-    },
-    {
-      name: "Swaruchi Bhojan",
-      meaning: "Wedding celebration meal",
-      time: "29/01/2027 · Morning 10:00 onwards",
     },
   ] as RitualCopy[],
 };
@@ -172,9 +172,9 @@ const gu: Dict = {
       time: "૨૭/૦૧/૨૦૨૭ · સવારે ૬:૦૦ થી ૯:૦૦",
     },
     { name: "માણેક સ્તંભ / ઉકરડી", meaning: "માણેક સ્તંભ / ઉકરડીની વિધિ", time: "૨૮/૦૧/૨૦૨૭ · સાંજે ૪:૩૦ થી ૬:૦૦" },
+    { name: "સ્વરુચિ ભોજન", meaning: "લગ્નોત્સવનું ભોજન", time: "૨૯/૦૧/૨૦૨૭ · સવારે ૧૦:૦૦ વાગ્યાથી" },
     { name: "હસ્ત મેળાપ", meaning: "લગ્નવિધિ / હસ્તમેળાપ", time: "૨૯/૦૧/૨૦૨૭ · બપોરે ૧૨:૫૫ થી ૧:૨૫" },
     { name: "કન્યા વિદાય", meaning: "કન્યાની વિદાય", time: "૨૯/૦૧/૨૦૨૭ · સાંજે ૪:૩૦ થી ૬:૦૦" },
-    { name: "સ્વરુચિ ભોજન", meaning: "લગ્નોત્સવનું ભોજન", time: "૨૯/૦૧/૨૦૨૭ · સવારે ૧૦:૦૦ વાગ્યાથી" },
   ],
 };
 
