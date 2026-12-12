@@ -52,7 +52,7 @@ export function getTimeLeft(now: Date, target: Date = WEDDING_DATE): TimeLeft {
 
 const CAL_TITLE = "Wedding of Dr Pinal & Smit";
 const CAL_DETAILS =
-  "With the blessings of Lord Ganesha, the Prajapati Family invites you to celebrate the wedding of Dr Pinal & Smit. Celebrations: 27–29 January 2027.";
+  "With the blessings of Lord Ganesha, the Prajapati Family invites you to celebrate the wedding of Dr Pinal & Smit. Celebrations: 27–29 January 2027.\n\nEvent schedule:\nJvaara Vaavvanu Muhurat — 22 January 2027, Friday morning 8:00\nGanesh Sthaapna — 27 January 2027, morning 6:30 onwards\nLagn Lakhvanu Muhurat — 27 January 2027, morning 6:00 to 9:00\nMaanek Stambh / Ukardi — 28 January 2027, evening 4:30 to 6:00\nHasth Melaap — 29 January 2027, 12:55 PM to 1:25 PM\nKanya Vidaay — 29 January 2027, evening 4:30 PM to 6:00 PM\nSwaruchi Bhojan — 29 January 2027, morning 10:00 onwards.";
 const CAL_LOCATION =
   "Shri Dashrathbhai Maganbhai Prajapati Highway Farm house, Near Classic Petroleum, Chhapi Highway";
 
