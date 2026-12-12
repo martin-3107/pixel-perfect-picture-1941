@@ -68,7 +68,7 @@ function Invitation() {
       <Footer />
 
       <LanguageToggle />
-      <FlowerShower />
+      <FlowerShower autoTrigger={opened} />
       <MusicControl state={music.state} onToggle={music.toggle} visible={opened} />
 
       {/* Hidden official YouTube player — audio only, never shown */}
