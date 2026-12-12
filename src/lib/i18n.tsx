@@ -66,7 +66,7 @@ const en = {
   shareText: "You are invited to the wedding of Dr Pinal & Smit — 29 January 2027",
   rituals: [
     {
-      name: "Jvaara Vaavvanu Muhurat",
+      name: "Javara Vaavvanu Muhurat",
       meaning: "Sowing of Barley / Jvaara",
       time: "22/01/2027",
     },
